@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizNova - Ultimate Interactive Quiz Platform</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for beautiful analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Global Navigation -->
+    <nav class="navbar hidden" id="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo" id="nav-logo-btn">
+                <i class="fas fa-brain gradient-text"></i>
+                <span class="gradient-text logo-text">QuizNova</span>
+            </div>
+            <ul class="nav-links">
+                <li><button class="nav-link active" data-view="dashboard-view" id="nav-dashboard"><i class="fas fa-th-large"></i> <span>Dashboard</span></button></li>
+                <li><button class="nav-link" data-view="leaderboard-view" id="nav-leaderboard"><i class="fas fa-trophy"></i> <span>Leaderboard</span></button></li>
+                <li><button class="nav-link" data-view="analytics-view" id="nav-analytics"><i class="fas fa-chart-line"></i> <span>Analytics</span></button></li>
+                <li><button class="nav-link" data-view="bookmarks-view" id="nav-bookmarks"><i class="fas fa-bookmark"></i> <span>Bookmarks</span></button></li>
+                <li><button class="nav-link hidden" data-view="admin-view" id="nav-admin"><i class="fas fa-shield-halved"></i> <span>Admin</span></button></li>
+            </ul>
+            <div class="nav-user">
+                <span class="username-display" id="nav-username">Player</span>
+                <button id="logout-btn" class="btn btn-outline btn-xs"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Theme Switch -->
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+            </div>
+        </label>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <div class="container mt-nav">
+        <!-- ================= VIEW 1: AUTHENTICATION ================= -->
+        <section id="auth-view" class="view active-view">
+            <!-- Login Form Card -->
+            <div class="glass-card text-center auth-card" id="login-card">
+                <div class="logo">
+                    <i class="fas fa-brain gradient-text"></i>
+                    <h1 class="gradient-text">QuizNova</h1>
+                </div>
+                <p class="subtitle mb-4">Ignite Your Mind</p>
+                <form id="login-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="login-username" placeholder="Username or Email" required autocomplete="username">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mb-3">
+                        Login <i class="fas fa-sign-in-alt"></i>
+                    </button>
+                </form>
+                <div class="auth-links">
+                    <p>Don't have an account? <a href="#" id="go-to-register">Register here</a></p>
+                    <p><a href="#" id="go-to-forgot">Forgot Password?</a></p>
+                </div>
+            </div>
+
+            <!-- Registration Form Card -->
+            <div class="glass-card text-center auth-card hidden" id="register-card">
+                <div class="logo">
+                    <i class="fas fa-user-plus gradient-text"></i>
+                    <h2 class="gradient-text">Join QuizNova</h2>
+                </div>
+                <p class="subtitle mb-4">Create your account</p>
+                <form id="register-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="reg-username" placeholder="Choose a Username" required autocomplete="username">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="reg-email" placeholder="Your Email Address" required autocomplete="email">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="reg-password" placeholder="Create Password (min 6 chars)" required autocomplete="new-password">
+                    </div>
+                    <div class="input-group-label text-left mb-1">
+                        <label for="reg-question"><small>Security Question (for recovery):</small></label>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-question-circle"></i>
+                        <select id="reg-question" required>
+                            <option value="" disabled selected>Select a Security Question</option>
+                            <option value="What is your pet name?">What is your pet name?</option>
+                            <option value="What is your childhood nickname?">What is your childhood nickname?</option>
+                            <option value="In what city were you born?">In what city were you born?</option>
+                            <option value="What is the default admin token?">What is the default admin token? (Admin option)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-key"></i>
+                        <input type="text" id="reg-answer" placeholder="Security Answer" required autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mb-3">
+                        Register <i class="fas fa-user-check"></i>
+                    </button>
+                </form>
+                <div class="auth-links">
+                    <p>Already have an account? <a href="#" id="go-to-login">Login here</a></p>
+                </div>
+            </div>
+
+            <!-- Forgot Password Card -->
+            <div class="glass-card text-center auth-card hidden" id="forgot-card">
+                <div class="logo">
+                    <i class="fas fa-unlock-alt gradient-text"></i>
+                    <h2 class="gradient-text">Reset Password</h2>
+                </div>
+                <p class="subtitle mb-4">Recover your account access</p>
+                
+                <!-- Step 1: Input username/email -->
+                <form id="forgot-step-1-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="forgot-identifier" placeholder="Username or Email" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mb-3">
+                        Find Account <i class="fas fa-search"></i>
+                    </button>
+                </form>
+
+                <!-- Step 2: Answer question & reset (Hidden initially) -->
+                <form id="forgot-step-2-form" class="hidden">
+                    <div class="security-question-prompt text-left mb-3" id="forgot-question-text">
+                        Security Question: Loading...
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-key"></i>
+                        <input type="text" id="forgot-answer" placeholder="Your Answer" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="forgot-new-password" placeholder="Enter New Password (min 6 chars)" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mb-3">
+                        Reset Password <i class="fas fa-save"></i>
+                    </button>
+                </form>
+                
+                <div class="auth-links">
+                    <a href="#" id="forgot-back-to-login"><i class="fas fa-arrow-left"></i> Back to Login</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 2: DASHBOARD / CATEGORIES ================= -->
+        <section id="dashboard-view" class="view hidden">
+            <header class="dashboard-header mb-4">
+                <div>
+                    <h2>Welcome back, <span id="user-display-name" class="highlight">Player</span>!</h2>
+                    <p class="text-muted">Select a topic below and challenge yourself.</p>
+                </div>
+            </header>
+            
+            <div class="dashboard-container">
+                <!-- Group 1: Programming -->
+                <div class="category-group">
+                    <h3 class="group-title"><i class="fas fa-code color-prog"></i> Programming</h3>
+                    <div class="categories-grid" id="grid-programming">
+                        <!-- Dynamic Injection -->
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
+
+                <!-- Group 2: Computer Science -->
+                <div class="category-group">
+                    <h3 class="group-title"><i class="fas fa-microchip color-cs"></i> Computer Science</h3>
+                    <div class="categories-grid" id="grid-cs">
+                        <!-- Dynamic Injection -->
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
+
+                <!-- Group 3: Aptitude -->
+                <div class="category-group">
+                    <h3 class="group-title"><i class="fas fa-lightbulb color-apt"></i> Aptitude</h3>
+                    <div class="categories-grid" id="grid-aptitude">
+                        <!-- Dynamic Injection -->
+                    </div>
+                </div>
+
+                <!-- Group 4: AI & ML -->
+                <div class="category-group">
+                    <h3 class="group-title"><i class="fas fa-brain color-aiml"></i> AI & Machine Learning</h3>
+                    <div class="categories-grid" id="grid-aiml">
+                        <!-- Dynamic Injection -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 2.5: QUIZ CONFIGURATION ================= -->
+        <section id="config-view" class="view hidden">
+            <div class="glass-card max-w-600 mx-auto">
+                <div class="config-header text-center mb-4">
+                    <div class="icon-wrapper sci mb-3" id="config-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h2 id="config-category-title">HTML Quiz</h2>
+                    <p class="text-muted" id="config-category-desc">Test your knowledge on HTML tags, semantics, and standards.</p>
+                </div>
+
+                <form id="quiz-config-form">
+                    <div class="form-group mb-4">
+                        <label class="form-label">Select Difficulty:</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="difficulty" value="Any" checked>
+                                <span class="radio-button">Any</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="difficulty" value="Easy">
+                                <span class="radio-button text-success">Easy</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="difficulty" value="Medium">
+                                <span class="radio-button text-warning">Medium</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="difficulty" value="Hard">
+                                <span class="radio-button text-danger">Hard</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="form-label">Number of Questions:</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="limit" value="5">
+                                <span class="radio-button">5 Qs</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="limit" value="10" checked>
+                                <span class="radio-button">10 Qs</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="limit" value="15">
+                                <span class="radio-button">15 Qs</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="alert-info mb-4">
+                        <h4><i class="fas fa-circle-info"></i> Quiz Rules:</h4>
+                        <ul>
+                            <li>Each question has a individual 20-second timer.</li>
+                            <li>The quiz has an overall timer of 5 minutes.</li>
+                            <li>You can skip and return to questions before submitting.</li>
+                            <li>You can bookmark questions for quick review.</li>
+                        </ul>
+                    </div>
+
+                    <div class="config-actions">
+                        <button type="button" class="btn btn-secondary" id="config-cancel-btn"><i class="fas fa-times"></i> Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="config-start-btn">Start Quiz <i class="fas fa-play"></i></button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 3: ACTIVE QUIZ ================= -->
+        <section id="quiz-view" class="view hidden">
+            <div class="glass-card quiz-container">
+                <!-- Top details panel -->
+                <div class="quiz-header">
+                    <div class="quiz-badge-container">
+                        <div class="category-badge"><span id="current-category-name">Category</span></div>
+                        <div class="difficulty-badge" id="current-difficulty-badge">Easy</div>
+                    </div>
+                    
+                    <!-- Double Timers -->
+                    <div class="quiz-timers">
+                        <div class="timer-badge q-timer" title="Question Timer" id="q-timer-badge">
+                            <span class="timer-label">Q-Time:</span>
+                            <i class="fas fa-hourglass-half text-warning"></i> <span id="time-left">20</span>s
+                        </div>
+                        <div class="timer-badge quiz-timer" title="Quiz Overall Timer" id="quiz-timer-badge">
+                            <span class="timer-label">Quiz-Time:</span>
+                            <i class="fas fa-clock text-danger"></i> <span id="quiz-time-left">05:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                
+                <!-- Question Stats & Bookmark -->
+                <div class="question-meta">
+                    <span id="question-count">Question 1 of 10</span>
+                    <button class="btn-bookmark" id="bookmark-btn" title="Bookmark this question">
+                        <i class="far fa-star"></i>
+                    </button>
+                </div>
+
+                <!-- Core Question & Options -->
+                <div class="question-body">
+                    <h2 id="question-text">Loading question...</h2>
+                    <div class="options-container" id="options-container">
+                        <!-- Options injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- Detailed Explanation Panel (Hidden initially until option selected) -->
+                <div class="explanation-box hidden" id="explanation-box">
+                    <div class="exp-header">
+                        <i class="fas fa-circle-info"></i>
+                        <span>Answer Explanation:</span>
+                    </div>
+                    <p id="explanation-text">This is the explanation of the question answers.</p>
+                </div>
+
+                <!-- Bottom Controller Navigation -->
+                <div class="quiz-footer">
+                    <div class="footer-left">
+                        <button id="prev-btn" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Prev</button>
+                        <button id="skip-btn" class="btn btn-outline"><i class="fas fa-forward-step"></i> Skip</button>
+                    </div>
+                    <div class="footer-right">
+                        <button id="next-btn" class="btn btn-primary">Next <i class="fas fa-arrow-right"></i></button>
+                        <button id="review-submit-btn" class="btn btn-success hidden">Review & Submit <i class="fas fa-check-double"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 4: RESULTS SCREEN ================= -->
+        <section id="result-view" class="view hidden">
+            <div class="glass-card text-center result-card">
+                <div class="trophy-icon animated-trophy">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h2>Quiz Completed!</h2>
+                <p id="performance-message" class="performance-msg">Great Job!</p>
+                
+                <div class="results-grid">
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg"
+                                    d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                                />
+                                <path class="circle" id="score-circle-path"
+                                    stroke-dasharray="0, 100"
+                                    d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                                />
+                                <text x="18" y="20.35" class="percentage" id="score-percentage">0%</text>
+                            </svg>
+                        </div>
+                        <div class="score-details mt-2">
+                            <p>Final Score: <strong id="final-score" class="highlight">0</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-panel text-left">
+                        <h3>Performance Stats:</h3>
+                        <div class="stat-row">
+                            <span>Correct Answers:</span>
+                            <span id="stat-correct" class="text-success fw-bold">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Wrong Answers:</span>
+                            <span id="stat-wrong" class="text-danger fw-bold">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Skipped Questions:</span>
+                            <span id="stat-skipped" class="text-warning fw-bold">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Accuracy Rate:</span>
+                            <span id="stat-accuracy" class="fw-bold">0%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Average Time:</span>
+                            <span id="stat-time" class="fw-bold">0s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons mt-4">
+                    <button id="show-review-list-btn" class="btn btn-secondary"><i class="fas fa-magnifying-glass"></i> Review Answers</button>
+                    <button id="restart-btn" class="btn btn-primary"><i class="fas fa-redo"></i> Play Again</button>
+                    <button id="home-btn" class="btn btn-outline"><i class="fas fa-home"></i> Home</button>
+                </div>
+
+                <!-- Review Quiz Answers List (Hidden by default, toggles on click) -->
+                <div class="review-answers-section hidden text-left mt-4" id="review-answers-list">
+                    <h3 class="mb-3">Detailed Answers Review</h3>
+                    <div class="review-list-container" id="review-items-container">
+                        <!-- Dynamic items -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 5: LEADERBOARD SYSTEM ================= -->
+        <section id="leaderboard-view" class="view hidden">
+            <div class="glass-card">
+                <div class="leaderboard-heading-area mb-4">
+                    <h2><i class="fas fa-crown text-warning"></i> Leaderboard</h2>
+                    <p class="text-muted">Top high scores in the community</p>
+                </div>
+
+                <!-- Filters panel -->
+                <div class="leaderboard-filters mb-4">
+                    <div class="filter-col">
+                        <label class="form-label">Time Scope:</label>
+                        <select id="leaderboard-time-filter" class="form-control">
+                            <option value="alltime">All-Time Highs</option>
+                            <option value="daily">Daily Leaderboard</option>
+                            <option value="weekly">Weekly Leaderboard</option>
+                            <option value="monthly">Monthly Leaderboard</option>
+                        </select>
+                    </div>
+                    <div class="filter-col">
+                        <label class="form-label">Filter Category:</label>
+                        <select id="leaderboard-category-filter" class="form-control">
+                            <option value="">All Categories</option>
+                            <!-- Dynamically populated categories -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="leaderboard-table-container">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player</th>
+                                <th>Category</th>
+                                <th>Score</th>
+                                <th>Accuracy</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-table-body">
+                            <!-- Dynamic rows -->
+                        </tbody>
+                    </table>
+                    <div class="text-center p-4 hidden" id="leaderboard-empty">
+                        <i class="fas fa-inbox fa-2x text-muted mb-2"></i>
+                        <p class="text-muted">No records found for the selected scope. Be the first to play!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 6: BOOKMARKS LIST ================= -->
+        <section id="bookmarks-view" class="view hidden">
+            <div class="glass-card">
+                <div class="bookmarks-heading mb-4">
+                    <h2><i class="fas fa-bookmark text-primary"></i> Bookmarked Questions</h2>
+                    <p class="text-muted">Review questions you saved during quiz sessions</p>
+                </div>
+
+                <div id="bookmarks-list" class="bookmarks-grid">
+                    <!-- Bookmarks dynamically rendered -->
+                </div>
+
+                <div class="text-center p-5 hidden" id="bookmarks-empty">
+                    <i class="far fa-star fa-3x text-muted mb-3"></i>
+                    <h3>No Bookmarks Yet</h3>
+                    <p class="text-muted mb-4">Click the star button on any question during a quiz to save it here.</p>
+                    <button class="btn btn-primary" onclick="showView('dashboard-view')">Explore Quizzes</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 7: ANALYTICS DASHBOARD ================= -->
+        <section id="analytics-view" class="view hidden">
+            <!-- Aggregate score cards -->
+            <div class="analytics-cards-grid mb-4">
+                <div class="glass-card analytic-card">
+                    <div class="card-icon col-blue"><i class="fas fa-gamepad"></i></div>
+                    <div class="card-stats">
+                        <span class="label">Quizzes Played</span>
+                        <h3 id="stat-total-attempts">0</h3>
+                    </div>
+                </div>
+                <div class="glass-card analytic-card">
+                    <div class="card-icon col-pink"><i class="fas fa-percent"></i></div>
+                    <div class="card-stats">
+                        <span class="label">Average Accuracy</span>
+                        <h3 id="stat-avg-accuracy">0%</h3>
+                    </div>
+                </div>
+                <div class="glass-card analytic-card">
+                    <div class="card-icon col-yellow"><i class="fas fa-star"></i></div>
+                    <div class="card-stats">
+                        <span class="label">Avg Score</span>
+                        <h3 id="stat-avg-score">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-charts-grid">
+                <!-- Learning progress line chart -->
+                <div class="glass-card chart-container">
+                    <h3 class="mb-3"><i class="fas fa-chart-line"></i> Learning Progress</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Strong/Weak topics lists -->
+                <div class="glass-card stats-breakdown">
+                    <h3 class="mb-3"><i class="fas fa-brain"></i> Topic Breakdown</h3>
+                    
+                    <div class="topic-section mb-4">
+                        <h4 class="text-success mb-2"><i class="fas fa-thumbs-up"></i> Strong Topics (>= 75% accuracy):</h4>
+                        <ul class="topic-list" id="strong-topics-list">
+                            <li>Loading...</li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-section">
+                        <h4 class="text-danger mb-2"><i class="fas fa-triangle-exclamation"></i> Weak Topics (< 60% accuracy):</h4>
+                        <ul class="topic-list" id="weak-topics-list">
+                            <li>Loading...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 8: ADMIN DASHBOARD ================= -->
+        <section id="admin-view" class="view hidden">
+            <div class="glass-card p-0 overflow-hidden">
+                <!-- Admin tab selector header -->
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="admin-analytics-tab"><i class="fas fa-chart-pie"></i> Analytics</button>
+                    <button class="admin-tab" data-tab="admin-questions-tab"><i class="fas fa-list-check"></i> Questions CRUD</button>
+                    <button class="admin-tab" data-tab="admin-users-tab"><i class="fas fa-users"></i> Users List</button>
+                    <button class="admin-tab" data-tab="admin-attempts-tab"><i class="fas fa-history"></i> Quiz Attempts</button>
+                </div>
+
+                <div class="admin-content p-4">
+                    <!-- Tab 1: Global Analytics -->
+                    <div class="admin-tab-content" id="admin-analytics-tab">
+                        <div class="analytics-cards-grid mb-4">
+                            <div class="glass-card analytic-card">
+                                <div class="card-icon col-blue"><i class="fas fa-users"></i></div>
+                                <div class="card-stats">
+                                    <span class="label">Total Players</span>
+                                    <h3 id="admin-stat-users">0</h3>
+                                </div>
+                            </div>
+                            <div class="glass-card analytic-card">
+                                <div class="card-icon col-green"><i class="fas fa-database"></i></div>
+                                <div class="card-stats">
+                                    <span class="label">Questions Seeded</span>
+                                    <h3 id="admin-stat-questions">0</h3>
+                                </div>
+                            </div>
+                            <div class="glass-card analytic-card">
+                                <div class="card-icon col-pink"><i class="fas fa-gamepad"></i></div>
+                                <div class="card-stats">
+                                    <span class="label">Total Games Played</span>
+                                    <h3 id="admin-stat-attempts">0</h3>
+                                </div>
+                            </div>
+                            <div class="glass-card analytic-card">
+                                <div class="card-icon col-yellow"><i class="fas fa-award"></i></div>
+                                <div class="card-stats">
+                                    <span class="label">Overall Avg Score</span>
+                                    <h3 id="admin-stat-avg-score">0</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card mt-4">
+                            <h3 class="mb-3"><i class="fas fa-chart-bar"></i> Category Popularity (Attempts)</h3>
+                            <div class="canvas-wrapper admin-canvas">
+                                <canvas id="adminCategoryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Questions CRUD -->
+                    <div class="admin-tab-content hidden" id="admin-questions-tab">
+                        <div class="admin-action-bar mb-3">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="admin-search-input" placeholder="Search questions...">
+                            </div>
+                            <div class="filter-box">
+                                <select id="admin-category-filter" class="form-control">
+                                    <option value="">All Categories</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" id="admin-add-question-btn">
+                                <i class="fas fa-plus"></i> Add Question
+                            </button>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th style="width: 35%;">Question</th>
+                                        <th>Category</th>
+                                        <th>Difficulty</th>
+                                        <th style="width: 25%;">Options (A, B, C, D)</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-questions-table-body">
+                                    <!-- Questions injected via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="pagination-container mt-3" id="admin-questions-pagination">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Users list -->
+                    <div class="admin-tab-content hidden" id="admin-users-tab">
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Registered Date</th>
+                                        <th>Quizzes Played</th>
+                                        <th>Max Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-users-table-body">
+                                    <!-- Users injected via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: Quiz Attempts List -->
+                    <div class="admin-tab-content hidden" id="admin-attempts-tab">
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Username</th>
+                                        <th>Category</th>
+                                        <th>Score</th>
+                                        <th>Accuracy</th>
+                                        <th>Date/Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-attempts-table-body">
+                                    <!-- Attempts injected via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= MODALS SECTION ================= -->
+
+    <!-- 1. ACTIVE QUIZ OVERVIEW / REVIEW MODAL -->
+    <div class="modal-backdrop hidden" id="review-modal">
+        <div class="glass-card modal-content max-w-600">
+            <div class="modal-header mb-3">
+                <h3><i class="fas fa-check-double"></i> Review Quiz Questions</h3>
+                <button class="close-modal-btn" id="close-review-modal-btn"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <p class="text-muted mb-4">Click on any question index to jump back and revise, or click "Finish Quiz" below to finalize.</p>
+            
+            <div class="questions-status-grid mb-4" id="review-status-grid">
+                <!-- Status items, e.g. [1: Answered], [2: Skipped], [3: Bookmarked] -->
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="back-to-quiz-btn">Back to Quiz</button>
+                <button class="btn btn-success" id="finalize-submit-btn">Finish & Submit Quiz <i class="fas fa-flag-checkered"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. ADMIN ADD/EDIT QUESTION MODAL -->
+    <div class="modal-backdrop hidden" id="question-modal">
+        <div class="glass-card modal-content max-w-700">
+            <div class="modal-header mb-3">
+                <h3 id="question-modal-title">Add New Quiz Question</h3>
+                <button class="close-modal-btn" id="close-question-modal-btn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <form id="question-form">
+                <input type="hidden" id="edit-question-id">
+                
+                <div class="form-row mb-3">
+                    <div class="form-group flex-1">
+                        <label class="form-label" for="q-category">Category *</label>
+                        <select id="q-category" class="form-control" required>
+                            <!-- Loaded dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group flex-1 ml-3">
+                        <label class="form-label" for="q-difficulty">Difficulty *</label>
+                        <select id="q-difficulty" class="form-control" required>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="form-label" for="q-text">Question Text *</label>
+                    <textarea id="q-text" class="form-control" rows="3" required placeholder="Write the question here..."></textarea>
+                </div>
+
+                <div class="form-row mb-3">
+                    <div class="form-group flex-1">
+                        <label class="form-label" for="q-opt-a">Option A *</label>
+                        <input type="text" id="q-opt-a" class="form-control" required placeholder="Option A text">
+                    </div>
+                    <div class="form-group flex-1 ml-3">
+                        <label class="form-label" for="q-opt-b">Option B *</label>
+                        <input type="text" id="q-opt-b" class="form-control" required placeholder="Option B text">
+                    </div>
+                </div>
+
+                <div class="form-row mb-3">
+                    <div class="form-group flex-1">
+                        <label class="form-label" for="q-opt-c">Option C *</label>
+                        <input type="text" id="q-opt-c" class="form-control" required placeholder="Option C text">
+                    </div>
+                    <div class="form-group flex-1 ml-3">
+                        <label class="form-label" for="q-opt-d">Option D *</label>
+                        <input type="text" id="q-opt-d" class="form-control" required placeholder="Option D text">
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="form-label" for="q-correct">Correct Option *</label>
+                    <select id="q-correct" class="form-control" required>
+                        <option value="0">Option A</option>
+                        <option value="1">Option B</option>
+                        <option value="2">Option C</option>
+                        <option value="3">Option D</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="form-label" for="q-explanation">Explanation (Shown after answer submission) *</label>
+                    <textarea id="q-explanation" class="form-control" rows="2" required placeholder="Provide a detailed explanation of why the correct option is correct..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-question-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="save-question-btn">Save Question <i class="fas fa-save"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Frontend Core Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
